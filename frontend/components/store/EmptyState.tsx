@@ -1,7 +1,6 @@
-import React from "react";
 import { Search } from "lucide-react";
 
-const EmptyState = ({ resetFilters }) => (
+const EmptyState = ({ resetFilters }: { resetFilters: () => void }) => (
   <div className="text-center py-12">
     <Search className="w-16 h-16 text-gray-400 mx-auto mb-4" />
     <p className="text-gray-500 text-lg mb-4">

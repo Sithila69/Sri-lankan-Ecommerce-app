@@ -3,7 +3,6 @@ import {
   CategoriesData,
   Listing,
   ListingsFilters,
-  ListingsApiResponse,
   SortOption,
 } from "@/types/listings";
 
@@ -44,7 +43,7 @@ export const listingsApi = {
   async fetchProducts(category: string, sortParam: string): Promise<Listing[]> {
     try {
       const response = await fetch(
-        `${getBaseURL()}/products/category/${category}?limit=100${sortParam}`
+        `${getBaseURL()}/products/category/${category}?limit=100${sortParam}`,
       );
       const data = await response.json();
       return (data.products || []).map((item: any) => ({
@@ -61,7 +60,7 @@ export const listingsApi = {
   async fetchServices(category: string, sortParam: string): Promise<Listing[]> {
     try {
       const response = await fetch(
-        `${getBaseURL()}/services/category/${category}?limit=100${sortParam}`
+        `${getBaseURL()}/services/category/${category}?limit=100${sortParam}`,
       );
       const data = await response.json();
       return (data.services || []).map((item: any) => ({
@@ -82,12 +81,12 @@ export const listingsApi = {
       case "newest":
         return sorted.sort(
           (a, b) =>
-            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
         );
       case "oldest":
         return sorted.sort(
           (a, b) =>
-            new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+            new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
         );
       case "price-low":
         return sorted.sort((a, b) => (a.base_price || 0) - (b.base_price || 0));
@@ -95,7 +94,7 @@ export const listingsApi = {
         return sorted.sort((a, b) => (b.base_price || 0) - (a.base_price || 0));
       case "popular":
         return sorted.sort(
-          (a, b) => (b.views_count || 0) - (a.views_count || 0)
+          (a, b) => (b.views_count || 0) - (a.views_count || 0),
         );
       default:
         return sorted;

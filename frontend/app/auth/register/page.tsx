@@ -1,11 +1,13 @@
 "use client";
 import React, { useState } from "react";
-import { Eye, EyeOff, Mail, Lock, User, Phone, ArrowLeft } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, User, Phone } from "lucide-react";
 
 import Link from "next/link";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import { registerCustomer, RegisterCustomerData } from "@/utils/api";
+import { validateSriLankanPhone } from "@/utils/validators";
+import Image from "next/image";
 
 const RegisterPage: React.FC = () => {
   const [registrationMethod, setRegistrationMethod] = useState<
@@ -44,20 +46,6 @@ const RegisterPage: React.FC = () => {
         [name]: "",
       }));
     }
-  };
-
-  const validateSriLankanPhone = (phone: string) => {
-    // Remove all spaces, dashes, and parentheses
-    const cleanPhone = phone.replace(/[\s\-()]/g, "");
-
-    // Sri Lankan mobile number patterns
-    const patterns = [
-      /^07[0-9]{8}$/, // Local format: 0771234567
-      /^\+9407[0-9]{8}$/, // International format: +94771234567
-      /^9407[0-9]{8}$/, // International without +: 94771234567
-    ];
-
-    return patterns.some((pattern) => pattern.test(cleanPhone));
   };
 
   const handleSendOtp = async () => {
@@ -213,7 +201,7 @@ const RegisterPage: React.FC = () => {
         marketing_consent: false,
       };
 
-      const response = await registerCustomer(registrationData);
+      await registerCustomer(registrationData);
 
       // Handle successful registration
       const message =
@@ -224,10 +212,16 @@ const RegisterPage: React.FC = () => {
 
       // Optionally redirect to login page
       // window.location.href = '/auth/login';
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Registration error:", error);
+      let message = "Login failed. Please try again.";
+
+      if (error instanceof Error) {
+        message = error.message;
+      }
+
       setErrors({
-        general: error.message || "Registration failed. Please try again.",
+        general: message || "Registration failed. Please try again.",
       });
     } finally {
       setIsLoading(false);
@@ -317,8 +311,13 @@ const RegisterPage: React.FC = () => {
               <div className="max-w-md w-full space-y-8">
                 {/* Header */}
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-6">
-                    <User className="w-8 h-8 text-white" />
+                  <div className="flex items-center justify-center ">
+                    <Image
+                      src={"/images/base_logo_black.png"}
+                      alt="Logo"
+                      width={100}
+                      height={100}
+                    />
                   </div>
                   <h1 className="text-4xl font-light text-black mb-2">
                     Create account
@@ -497,7 +496,7 @@ const RegisterPage: React.FC = () => {
                       <div>
                         <div className="text-center mb-4">
                           <p className="text-gray-600">
-                            We've sent a verification code to
+                            We&apos;ve sent a verification code to
                           </p>
                           <p className="font-medium text-black">
                             {formData.phone}

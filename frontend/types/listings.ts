@@ -5,7 +5,7 @@ export interface Category {
 }
 
 // Re-export the main Listing interface
-export { Listing } from "./listing";
+export type { Listing } from "./listing";
 
 export type SortOption =
   | "newest"
@@ -24,9 +24,4 @@ export interface ListingsFilters {
 export interface CategoriesData {
   productCategories: Category[];
   serviceCategories: Category[];
-}
-
-export interface ListingsApiResponse {
-  products?: Listing[];
-  services?: Listing[];
 }
