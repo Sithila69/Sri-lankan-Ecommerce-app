@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { checkAuthStatus } from "@/utils/auth";
 import UserDropdown from "./UserDropdown";
+import Image from "next/image";
 
 const Header: React.FC = () => {
   const [cartCount, setCartCount] = useState(0);
@@ -102,7 +103,7 @@ const Header: React.FC = () => {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center space-x-2">
-                <img
+                <Image
                   src="/images/base_logo_black.png"
                   alt="kadey.lk logo"
                   width={60}
@@ -303,7 +304,7 @@ const Header: React.FC = () => {
               href="/deals"
               className="text-sm text-gray-600 hover:text-black font-medium"
             >
-              Today's Deals
+              Today&apos;s Deals
             </Link>
             <Link
               href="/new-arrivals"

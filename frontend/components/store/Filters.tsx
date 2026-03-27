@@ -1,6 +1,24 @@
 import React from "react";
+import { Category } from "@/types/listings";
 
-const Filters = ({
+interface Location {
+  id: string;
+  name: string;
+}
+
+type PriceRange = "all" | "under-1000" | "1000-5000" | "5000-15000" | "over-15000";
+
+interface FiltersProps {
+  categories: (Category & { icon?: string })[];
+  selectedCategory: string | number;
+  setSelectedCategory: (categoryId: string | number) => void;
+  selectedLocation: string;
+  setSelectedLocation: (locationId: string) => void;
+  priceRange: PriceRange;
+  setPriceRange: (range: PriceRange) => void;
+}
+
+const Filters: React.FC<FiltersProps> = ({
   categories,
   selectedCategory,
   setSelectedCategory,
@@ -9,7 +27,7 @@ const Filters = ({
   priceRange,
   setPriceRange,
 }) => {
-  const locations = [
+  const locations: Location[] = [
     { id: "all", name: "All Locations" },
     { id: "colombo", name: "Colombo" },
     { id: "kandy", name: "Kandy" },

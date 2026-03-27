@@ -16,7 +16,7 @@ export const checkAuthStatus = async (): Promise<{
   try {
     const result = await getAuthStatus();
     return result;
-  } catch (error) {
+  } catch {
     return { authenticated: false };
   }
 };

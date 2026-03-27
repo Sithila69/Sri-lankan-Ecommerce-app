@@ -17,7 +17,6 @@ interface Category {
 interface CategorySection {
   type: "products" | "services";
   label: string;
-  icon: React.ReactNode;
   categories: Category[];
   isLoading: boolean;
 }
@@ -34,7 +33,7 @@ const CategoriesPage = () => {
     const fetchProductCategories = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8080/categories/type/product`
+          `http://localhost:8080/categories/type/product`,
         );
         const data = await response.json();
         setProductCategories(data.categories || []);
@@ -54,7 +53,7 @@ const CategoriesPage = () => {
     const fetchServiceCategories = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8080/categories/type/service`
+          `http://localhost:8080/categories/type/service`,
         );
         const data = await response.json();
         setServiceCategories(data.categories || []);
@@ -81,14 +80,12 @@ const CategoriesPage = () => {
     {
       type: "products",
       label: "Product Categories",
-      icon: <Package className="w-6 h-6 text-gray-900" />,
       categories: productCategories,
       isLoading: isLoadingProducts,
     },
     {
       type: "services",
       label: "Service Categories",
-      icon: <Wrench className="w-6 h-6 text-gray-900" />,
       categories: serviceCategories,
       isLoading: isLoadingServices,
     },
@@ -165,9 +162,6 @@ const CategoriesPage = () => {
               {/* Section Header */}
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center space-x-3">
-                  <div className="p-2 bg-gray-100 rounded-lg">
-                    {section.icon}
-                  </div>
                   <div>
                     <h2 className="text-2xl font-light text-gray-900">
                       {section.label}
@@ -213,9 +207,6 @@ const CategoriesPage = () => {
                 ) : (
                   // Empty state
                   <div className="col-span-full text-center py-12">
-                    <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                      {section.icon}
-                    </div>
                     <h3 className="text-lg font-medium text-gray-900 mb-2">
                       No {section.type} categories found
                     </h3>

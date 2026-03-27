@@ -1,40 +1,27 @@
 import React from "react";
 import { Heart, ArrowLeft } from "lucide-react";
 import ProductCard from "../common/ProductCard";
-
-interface Product {
-  id: number;
-  name: string;
-  category: string;
-  type: string;
-  price: number;
-  currency: string;
-  location: string;
-  rating: number;
-  reviews: number;
-  image: string;
-  seller: string;
-  pricing?: string;
-  stock: number;
-}
+import { Listing } from "@/types";
 
 interface FavoritesPageProps {
   currentView: string;
   setCurrentView: (view: string) => void;
-  favorites: number[];
-  products: Product[];
-  toggleFavorite: (productId: number) => void;
-  setSelectedProduct: (product: Product) => void;
+  favorites: string[];
+  listings: Listing[];
+  toggleFavorite: (listingId: string) => void;
 }
 
 const FavoritesPage: React.FC<FavoritesPageProps> = ({
   currentView,
   setCurrentView,
   favorites,
-  products,
+  listings,
   toggleFavorite,
-  setSelectedProduct,
 }) => {
+  const favoriteListings = listings.filter((listing) =>
+    favorites.includes(listing.id),
+  );
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -49,7 +36,7 @@ const FavoritesPage: React.FC<FavoritesPageProps> = ({
           <h1 className="text-2xl font-bold text-gray-900">Your Favorites</h1>
         </div>
 
-        {favorites.length === 0 ? (
+        {favoriteListings.length === 0 ? (
           <div className="text-center py-12">
             <Heart className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <p className="text-gray-500 text-lg mb-4">
@@ -64,18 +51,9 @@ const FavoritesPage: React.FC<FavoritesPageProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {products
-              .filter((product) => favorites.includes(product.id))
-              .map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  favorites={favorites}
-                  toggleFavorite={toggleFavorite}
-                  setSelectedProduct={setSelectedProduct}
-                  setCurrentView={setCurrentView}
-                />
-              ))}
+            {favoriteListings.map((listing) => (
+              <ProductCard key={listing.id} listing={listing} />
+            ))}
           </div>
         )}
       </div>

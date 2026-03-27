@@ -15,15 +15,12 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import LoadingPage from "./loading";
 
 const Home: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [listings, setListings] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [showFilters, setShowFilters] = useState(false);
-
   useEffect(() => {
     const fetchProducts = async () => {
       try {

@@ -1,12 +1,14 @@
 "use client";
 import React, { useState } from "react";
-import { Eye, EyeOff, Mail, Lock, ArrowLeft, Phone } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, Phone } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import Link from "next/link";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import { loginCustomer } from "@/utils/api";
+import { validateSriLankanPhone } from "@/utils/validators";
+import Image from "next/image";
 
 const LoginPage: React.FC = () => {
   const router = useRouter();
@@ -72,20 +74,6 @@ const LoginPage: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const validateSriLankanPhone = (phone: string) => {
-    // Remove all spaces, dashes, and parentheses
-    const cleanPhone = phone.replace(/[\s\-()]/g, "");
-
-    // Sri Lankan mobile number patterns
-    const patterns = [
-      /^07[0-9]{8}$/, // Local format: 0771234567
-      /^\+9407[0-9]{8}$/, // International format: +94771234567
-      /^9407[0-9]{8}$/, // International without +: 94771234567
-    ];
-
-    return patterns.some((pattern) => pattern.test(cleanPhone));
-  };
-
   const handleSendOtp = async () => {
     if (!formData.phone) {
       setErrors({ phone: "Phone number is required" });
@@ -145,7 +133,7 @@ const LoginPage: React.FC = () => {
     try {
       if (loginMethod === "email") {
         // Email login with backend API
-        const response = await loginCustomer({
+        await loginCustomer({
           email: formData.email,
           password: formData.password,
         });
@@ -162,10 +150,14 @@ const LoginPage: React.FC = () => {
         await new Promise((resolve) => setTimeout(resolve, 1000));
         alert("Phone login not yet implemented!");
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Login error:", error);
+      let message = "Login failed. Please try again.";
+      if (error instanceof Error) {
+        message = error.message;
+      }
       setErrors({
-        general: error.message || "Login failed. Please try again.",
+        general: message || "Login failed. Please try again.",
       });
     } finally {
       setIsLoading(false);
@@ -234,8 +226,13 @@ const LoginPage: React.FC = () => {
               <div className="max-w-md w-full space-y-8 min-h-[600px]">
                 {/* Header */}
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Mail className="w-8 h-8 text-white" />
+                  <div className="flex items-center justify-center ">
+                    <Image
+                      src={"/images/base_logo_black.png"}
+                      alt="Logo"
+                      width={100}
+                      height={100}
+                    />
                   </div>
                   <h1 className="text-4xl font-light text-black mb-2">
                     Welcome back
@@ -557,7 +554,7 @@ const LoginPage: React.FC = () => {
                   {/* Register Link */}
                   <div className="text-center">
                     <p className="text-sm text-gray-600">
-                      Don't have an account?{" "}
+                      Don&apos;t have an account?{" "}
                       <Link
                         href="register"
                         className="font-medium text-black hover:underline"
